@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-travertine: #F3EFE8;
+  --color-ivory-card: #FFFDF9;
+  --color-sand-soft: #EAE3D5;
+  --color-sand-border: #D5CCB9;
+  --color-pine: #12372A;
+  --color-pine-hover: #1A4D3B;
+  --color-pine-tint: #E3EDE9;
+  --color-terracotta: #B84A27;
+  --color-terracotta-tint: #FCECE6;
+  --color-ink-dark: #18201C;
+  --color-ink-mid: #4C5852;
+  --color-ink-soft: #64706A;
+
+  --font-display: "Cairo", sans-serif;
+  --font-headline: "Cairo", sans-serif;
+  --font-title: "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", sans-serif;
+  --font-label: "IBM Plex Sans Arabic", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-travertine);
+    color: var(--color-ink-dark);
+    font-family: var(--font-body);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--color-pine);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #18201C !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

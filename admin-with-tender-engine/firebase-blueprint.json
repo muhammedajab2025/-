@@ -1,0 +1,260 @@
+{
+  "entities": {
+    "Workspace": {
+      "title": "Workspace",
+      "description": "User architectural ERP workspace settings and seed sentinel.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "countryCode": { "type": "string", "enum": ["SA", "AE", "KW", "QA", "BH", "OM", "SD"] },
+        "seeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "companyName", "seeded", "createdAt", "updatedAt"]
+    },
+    "Tender": {
+      "title": "Tender",
+      "description": "Construction tender across bidding lifecycle stages.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "client": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "stage": { "type": "string", "enum": ["announced", "pricing", "submitted", "awarded"] },
+        "value": { "type": "number" },
+        "bidBond": { "type": "number" },
+        "deadline": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "urgent": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "title", "client", "stage", "value", "bidBond", "deadline", "urgent", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Active or completed construction project.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "client": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "managerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "contractValue": { "type": "number" },
+        "spentValue": { "type": "number" },
+        "progress": { "type": "number" },
+        "scheduleDeltaDays": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "delayed", "completed"] },
+        "hseDays": { "type": "number" },
+        "workersCount": { "type": "number" },
+        "milestoneNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "name", "client", "managerName", "location", "contractValue", "spentValue", "progress", "scheduleDeltaDays", "status", "hseDays", "workersCount", "createdAt", "updatedAt"]
+    },
+    "Claim": {
+      "title": "Claim",
+      "description": "Project progress payment claim (مستخلص).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "claimNumber": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "approved", "collected"] },
+        "dueDate": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "projectName", "claimNumber", "amount", "status", "dueDate", "createdAt", "updatedAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Company staff, engineers, and site workers.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "department": { "type": "string", "enum": ["engineering", "field", "admin", "safety"] },
+        "projectName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "attendance": { "type": "string", "enum": ["present", "leave", "site_visit"] },
+        "salary": { "type": "number" },
+        "authUserId": { "type": "string", "maxLength": 128 },
+        "systemUsername": { "type": "string", "maxLength": 40 },
+        "systemRole": { "type": "string", "enum": ["general_manager", "finance_manager", "tenders_director", "project_manager", "hse_officer"] },
+        "systemAccessActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "name", "role", "department", "projectName", "attendance", "salary", "createdAt", "updatedAt"]
+    },
+    "Equipment": {
+      "title": "Equipment",
+      "description": "Heavy machinery and fleet assets.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["operational", "maintenance", "idle"] },
+        "projectName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "dailyRate": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "name", "category", "status", "projectName", "dailyRate", "createdAt", "updatedAt"]
+    },
+    "Contract": {
+      "title": "Contract",
+      "description": "Legal contracts and classifications.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "party": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "type": { "type": "string", "enum": ["client", "subcontractor", "supplier"] },
+        "value": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "renewal", "closed"] },
+        "endDate": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "title", "party", "type", "value", "status", "endDate", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial cashflow entries (inflows and outflows).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "kind": { "type": "string", "enum": ["inflow", "outflow"] },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "projectName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "kind", "category", "amount", "date", "projectName", "createdAt", "updatedAt"]
+    },
+    "HseLog": {
+      "title": "HseLog",
+      "description": "Quality and Health, Safety & Environment site inspection log.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "inspector": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["pass", "observation", "hazard"] },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "date": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "projectName", "inspector", "status", "summary", "date", "createdAt", "updatedAt"]
+    },
+    "CompanyIdentity": {
+      "title": "CompanyIdentity",
+      "description": "Company corporate identity, letterhead metadata, watermark, and official stamp settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "companyNameEn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "commercialReg": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "taxNumber": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "phone": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "email": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "website": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "watermarkText": { "type": "string", "maxLength": 80 },
+        "watermarkEnabled": { "type": "boolean" },
+        "stampShape": { "type": "string", "enum": ["circle", "rectangle"] },
+        "letterheadAccent": { "type": "string", "enum": ["pine", "terracotta", "ink"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "companyName", "companyNameEn", "commercialReg", "taxNumber", "phone", "email", "address", "watermarkText", "watermarkEnabled", "stampShape", "letterheadAccent", "createdAt", "updatedAt"]
+    },
+    "AuthorizedUser": {
+      "title": "AuthorizedUser",
+      "description": "Authorized application user profile with role-based permissions and official signature.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_.\\-]*$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "jobTitle": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["general_manager", "finance_manager", "tenders_director", "project_manager", "hse_officer", "subcontractor"] },
+        "approvalLimit": { "type": "number" },
+        "canStampOfficial": { "type": "boolean" },
+        "signatureStyle": { "type": "string", "enum": ["drawn", "typed"] },
+        "signatureData": { "type": "string", "maxLength": 4000 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "jobTitle", "role", "approvalLimit", "canStampOfficial", "signatureStyle", "signatureData", "active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Workspace configuration and seed flag keyed by user UID."
+    },
+    "/tenders/{tenderId}": {
+      "schema": { "$ref": "#/entities/Tender" },
+      "description": "Construction tenders owned by the authenticated user."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Construction projects owned by the authenticated user."
+    },
+    "/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/Claim" },
+      "description": "Project progress payment claims owned by the authenticated user."
+    },
+    "/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Company staff and field workers owned by the authenticated user."
+    },
+    "/equipment/{equipmentId}": {
+      "schema": { "$ref": "#/entities/Equipment" },
+      "description": "Fleet and heavy machinery records owned by the authenticated user."
+    },
+    "/contracts/{contractId}": {
+      "schema": { "$ref": "#/entities/Contract" },
+      "description": "Legal contracts and agreements owned by the authenticated user."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Financial cashflow entries owned by the authenticated user."
+    },
+    "/hseLogs/{logId}": {
+      "schema": { "$ref": "#/entities/HseLog" },
+      "description": "Quality & HSE site inspection logs owned by the authenticated user."
+    },
+    "/companyIdentity/{identityId}": {
+      "schema": { "$ref": "#/entities/CompanyIdentity" },
+      "description": "Company official identity, letterhead, watermark, and stamp settings keyed by user UID."
+    },
+    "/authorizedUsers/{memberId}": {
+      "schema": { "$ref": "#/entities/AuthorizedUser" },
+      "description": "Authorized company users, RBAC roles, and official signatures."
+    }
+  }
+}

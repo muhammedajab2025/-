@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة كورفيكس — الواجهة المعمارية التفاعلية</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'travertine': '#F3EFE8',
+            'ivory-card': '#FFFDF9',
+            'sand-soft': '#EAE3D5',
+            'sand-border': '#D5CCB9',
+            'pine': '#12372A',
+            'pine-hover': '#1A4D3B',
+            'pine-tint': '#E3EDE9',
+            'terracotta': '#B84A27',
+            'terracotta-tint': '#FCECE6',
+            'ink-dark': '#18201C',
+            'ink-mid': '#4C5852',
+            'ink-soft': '#64706A'
+          },
+          fontFamily: {
+            'display': ['"Cairo"', 'sans-serif'],
+            'headline': ['"Cairo"', 'sans-serif'],
+            'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['38px', { lineHeight: '46px', fontWeight: '800' }],
+            'display-lg-mobile': ['26px', { lineHeight: '34px', fontWeight: '800' }],
+            'headline-lg': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+            'headline-md': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-lg': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'mono-md': ['12px', { lineHeight: '16px', fontWeight: '500' }]
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px'
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '16px',
+            'lg': '24px',
+            'full': '9999px'
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-travertine text-ink-dark font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Editorial Command Header -->
+    <header class="px-gutter-md md:px-gutter-xl pt-gutter-lg pb-gutter-md w-full flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-pine text-ivory-card flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">foundation</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink-dark">منصة كورفيكس</h1>
+            <span data-design-text-token="mono-md" class="hidden sm:inline-block font-mono text-mono-md bg-sand-soft text-pine px-gutter-sm py-gutter-xs rounded-full">2026 // STUDIO</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">منصة البطاقات المعمارية — اختر أي محور لاستعراض أقسامه الداخلية</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="hidden md:flex items-center gap-gutter-md bg-ivory-card border border-sand-border rounded-full px-gutter-lg py-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-ink-mid tabular-nums">العقود: 184.5M ر.س</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-pine tabular-nums">6 مواقع نشطة</span>
+        </div>
+        <button type="button" onclick="openQuickModal()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-terracotta text-ivory-card hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">إضافة عملية</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Workspace -->
+    <main class="flex-1 w-full px-gutter-md md:px-gutter-xl pb-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- 4 Monumental Interactive Pillar Cards (Deck) -->
+      <section aria-label="الأقسام الرئيسية الأربعة" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+
+        <!-- Pillar 1: لوحة القيادة (Active by default) -->
+        <button type="button" data-pillar="dashboard" onclick="switchPillar(&#39;dashboard&#39;, this)" class="pillar-tab text-right h-full rounded-lg p-gutter-lg bg-pine text-ivory-card border border-pine flex flex-col justify-between gap-gutter-md cursor-pointer">
+          <div class="w-full flex items-center justify-between">
+            <span class="material-symbols-outlined text-headline-lg text-ivory-card" aria-hidden="true">space_dashboard</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md bg-pine-hover text-ivory-card px-gutter-sm py-gutter-xs rounded-full">01</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ivory-card">لوحة القيادة</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-sand-soft">السيولة، نبض المواقع، والتنبيهات الحرجة</p>
+          </div>
+          <div class="w-full pt-gutter-sm border-t border-pine-hover flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-ivory-card tabular-nums">14.8M ر.س</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-sand-soft">3 بطاقات</span>
+          </div>
+        </button>
+
+        <!-- Pillar 2: إدارة الشركة -->
+        <button type="button" data-pillar="company" onclick="switchPillar(&#39;company&#39;, this)" class="pillar-tab text-right h-full rounded-lg p-gutter-lg bg-ivory-card text-ink-dark border border-sand-border hover:border-pine flex flex-col justify-between gap-gutter-md cursor-pointer">
+          <div class="w-full flex items-center justify-between">
+            <span class="material-symbols-outlined text-headline-lg text-pine" aria-hidden="true">domain</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md bg-sand-soft text-pine px-gutter-sm py-gutter-xs rounded-full">02</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink-dark">إدارة الشركة</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">الموارد البشرية، الأسطول، المالية، والعقود</p>
+          </div>
+          <div class="w-full pt-gutter-sm border-t border-sand-soft flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-pine tabular-nums">312 موظفاً</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink-mid">4 أقسام</span>
+          </div>
+        </button>
+
+        <!-- Pillar 3: المناقصات -->
+        <button type="button" data-pillar="tenders" onclick="switchPillar(&#39;tenders&#39;, this)" class="pillar-tab text-right h-full rounded-lg p-gutter-lg bg-ivory-card text-ink-dark border border-sand-border hover:border-pine flex flex-col justify-between gap-gutter-md cursor-pointer">
+          <div class="w-full flex items-center justify-between">
+            <span class="material-symbols-outlined text-headline-lg text-terracotta" aria-hidden="true">gavel</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md bg-terracotta-tint text-terracotta px-gutter-sm py-gutter-xs rounded-full">03</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink-dark">المناقصات</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">المطروحة، التسعير، العروض، والترسية</p>
+          </div>
+          <div class="w-full pt-gutter-sm border-t border-sand-soft flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-terracotta tabular-nums">130.5M ر.س</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink-mid">4 مراحل</span>
+          </div>
+        </button>
+
+        <!-- Pillar 4: المشاريع -->
+        <button type="button" data-pillar="projects" onclick="switchPillar(&#39;projects&#39;, this)" class="pillar-tab text-right h-full rounded-lg p-gutter-lg bg-ivory-card text-ink-dark border border-sand-border hover:border-pine flex flex-col justify-between gap-gutter-md cursor-pointer">
+          <div class="w-full flex items-center justify-between">
+            <span class="material-symbols-outlined text-headline-lg text-pine" aria-hidden="true">engineering</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md bg-sand-soft text-pine px-gutter-sm py-gutter-xs rounded-full">04</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink-dark">المشاريع</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">التنفيذ، المخططات، المستخلصات، والسلامة</p>
+          </div>
+          <div class="w-full pt-gutter-sm border-t border-sand-soft flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-pine tabular-nums">6 مشاريع</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink-mid">4 أقسام</span>
+          </div>
+        </button>
+
+      </section>
+
+      <!-- Dynamic Interactive Stage (Shows the Active Pillar's Internal Sub-Sections) -->
+      <section class="bg-ivory-card border border-sand-border rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Stage Header -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-sand-soft">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="stage-eyebrow" data-design-text-token="label-md" class="font-label text-label-md text-terracotta">المحور 01 — الأقسام الداخلية المباشرة</span>
+            <h3 id="stage-title" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-ink-dark">لوحة القيادة التنفيذية</h3>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="stage-badge" data-design-text-token="label-md" class="font-label text-label-md bg-pine-tint text-pine px-gutter-md py-gutter-xs rounded-full">تحديث حي — الربع الرابع ٢٠٢٦</span>
+          </div>
+        </div>
+
+        <!-- PANEL 1: لوحة القيادة -->
+        <div id="panel-dashboard" class="stage-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <!-- Featured Cashflow Card (6 cols) -->
+          <article class="lg:col-span-6 h-full bg-travertine border border-sand-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">السيولة والمستخلصات</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">التدفق النقدي المتاح والمستخلصات قيد التحصيل</p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md bg-pine-tint text-pine px-gutter-sm py-gutter-xs rounded-full">+12.4%</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <p data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-pine tabular-nums">14.8M ر.س</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid tabular-nums">تحت التحصيل: 5.4M • التزامات: 3.1M</p>
+              </div>
+              <svg width="190" height="64" viewBox="0 0 190 64" fill="none" aria-hidden="true" class="shrink-0">
+                <path d="M4,54 C35,44 55,48 85,28 C115,10 145,22 186,6 L186,60 L4,60 Z" fill="#E3EDE9"></path>
+                <path d="M4,54 C35,44 55,48 85,28 C115,10 145,22 186,6" stroke="#12372A" stroke-width="3" stroke-linecap="round"></path>
+                <circle cx="186" cy="6" r="4.5" fill="#B84A27"></circle>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Site Pulse Card (3 cols) -->
+          <article class="lg:col-span-3 h-full bg-travertine border border-sand-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">نبض المواقع</h4>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-pine">OPS-02</span>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-ink-dark tabular-nums">94.2%</p>
+              <div class="w-full h-2.5 bg-sand-soft rounded-full overflow-hidden">
+                <div class="min-w-0 h-full bg-pine rounded-full" style="width: 94%"></div>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid tabular-nums">298 عامل حاضر في 6 مواقع</p>
+            </div>
+          </article>
+
+          <!-- Urgent Alerts Card (3 cols) -->
+          <article class="lg:col-span-3 h-full bg-terracotta-tint border border-terracotta rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">قرارات عاجلة</h4>
+              <span data-design-text-token="label-md" class="font-label text-label-md bg-terracotta text-ivory-card px-gutter-sm py-gutter-xs rounded-full">3 مهام</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-dark">
+              اعتماد مستخلص برج العليا #14 وإغلاق تسعير مناقصة الميناء خلال 48 ساعة.
+            </p>
+            <button type="button" onclick="switchPillar(&#39;tenders&#39;, document.querySelector(&#39;[data-pillar=tenders]&#39;))" class="w-full py-gutter-sm rounded-full bg-terracotta text-ivory-card font-label text-label-lg hover:opacity-90">
+              <span data-design-text-token="label-lg">معالجة المناقصات</span>
+            </button>
+          </article>
+        </div>
+
+        <!-- PANEL 2: إدارة الشركة (Hidden initially) -->
+        <div id="panel-company" class="stage-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="min-w-0 h-full bg-travertine border border-sand-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-headline-md text-pine" aria-hidden="true">engineering</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-ink-soft">HR-01</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">الموارد البشرية والعمالة</h4>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pine tabular-nums">312 موظفاً</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">46 مهندساً ومشرفاً • 266 فنياً ميدانياً</p>
+            </div>
+          </article>
+
+          <article class="min-w-0 h-full bg-travertine border border-sand-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-headline-md text-terracotta" aria-hidden="true">precision_manufacturing</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-ink-soft">FLT-02</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">الأسطول والمعدات</h4>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-terracotta tabular-nums">94% جاهزية</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">45 معدة قيد التشغيل • 3 في الصيانة</p>
+            </div>
+          </article>
+
+          <article class="min-w-0 h-full bg-travertine border border-sand-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-headline-md text-pine" aria-hidden="true">account_balance</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-ink-soft">ACC-03</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">الشؤون المالية</h4>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pine tabular-nums">6.2M ر.س</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">ذمم مدينة • هامش ربح تشغيلي 18.4%</p>
+            </div>
+          </article>
+
+          <article class="min-w-0 h-full bg-travertine border border-sand-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-headline-md text-pine" aria-hidden="true">gavel</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-ink-soft">LGL-04</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">العقود والقانونية</h4>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink-dark tabular-nums">18 عقداً</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">تصنيف الدرجة الأولى ساري المفعول</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- PANEL 3: المناقصات (Hidden initially) -->
+        <div id="panel-tenders" class="stage-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="min-w-0 h-full bg-travertine border border-sand-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-pine">STAGE 01 // TND-01</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">المناقصات المطروحة</h4>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink-dark tabular-nums">7 كراسات</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">قيد المطابقة الفنية وزيارة المواقع</p>
+            </div>
+          </article>
+
+          <article class="min-w-0 h-full bg-terracotta-tint border border-terracotta rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta">STAGE 02 // TND-041</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md bg-terracotta text-ivory-card px-gutter-sm py-gutter-xs rounded-full">عاجل</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">التسعير والدراسة</h4>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-terracotta tabular-nums">42.5M ر.س</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-dark">توسعة الميناء الشرقي — متبقي 48 ساعة</p>
+            </div>
+          </article>
+
+          <article class="min-w-0 h-full bg-travertine border border-sand-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-pine">STAGE 03 // TND-03</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">العروض المقدمة</h4>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink-dark tabular-nums">88.0M ر.س</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">4 عروض بانتظار جلسة الفتح</p>
+            </div>
+          </article>
+
+          <article class="min-w-0 h-full bg-travertine border border-sand-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-pine">STAGE 04 // TND-04</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">الترسية والضمانات</h4>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pine tabular-nums">1.2M ر.س</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">خطاب ضمان ابتدائي جاهز للإصدار</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- PANEL 4: المشاريع (Hidden initially) -->
+        <div id="panel-projects" class="stage-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="min-w-0 h-full bg-travertine border border-sand-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-pine">PRJ-01</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">المشاريع الجارية</h4>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pine tabular-nums">72% إنجاز</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">مجمع النخيل السكني و5 مشاريع أخرى</p>
+            </div>
+          </article>
+
+          <article class="min-w-0 h-full bg-terracotta-tint border border-terracotta rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-terracotta">PRJ-02 // تنبيه</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">المخططات والجدول</h4>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-terracotta tabular-nums">+4 أيام</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-dark">تأخر توريد الحديد في جسر الخليج</p>
+            </div>
+          </article>
+
+          <article class="min-w-0 h-full bg-travertine border border-sand-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-pine">PRJ-03</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">المستخلصات الجارية</h4>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink-dark tabular-nums">3.4M ر.س</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">مستخلص #14 جاهز للاعتماد المالي</p>
+            </div>
+          </article>
+
+          <article class="min-w-0 h-full bg-travertine border border-sand-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-pine">PRJ-04</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-ink-dark">الجودة والسلامة (HSE)</h4>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pine tabular-nums">142 يوماً</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">سجل نظيف بدون إصابات عمل</p>
+            </div>
+          </article>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Quick Action Modal -->
+    <div id="quick-modal" class="hidden fixed inset-0 z-50 bg-ink-dark bg-opacity-50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true">
+      <div class="bg-ivory-card border border-sand-border rounded-lg max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink-dark">إضافة عملية جديدة</h3>
+          <button type="button" onclick="closeQuickModal()" aria-label="إغلاق" class="w-9 h-9 rounded-full bg-sand-soft text-ink-dark flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-ink-mid">اختر القسم المستهدف لبدء الإجراء:</p>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" onclick="closeQuickModal(); switchPillar(&#39;tenders&#39;, document.querySelector(&#39;[data-pillar=tenders]&#39;))" class="w-full text-right px-gutter-md py-gutter-sm rounded bg-travertine border border-sand-border hover:border-pine font-label text-label-lg text-ink-dark">تسجيل مناقصة مطروحة جديدة</button>
+          <button type="button" onclick="closeQuickModal(); switchPillar(&#39;projects&#39;, document.querySelector(&#39;[data-pillar=projects]&#39;))" class="w-full text-right px-gutter-md py-gutter-sm rounded bg-travertine border border-sand-border hover:border-pine font-label text-label-lg text-ink-dark">رفع مستخلص مشروع جاري</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    var pillarMeta = {
+      dashboard: {
+        eyebrow: 'المحور 01 — الأقسام الداخلية المباشرة',
+        title: 'لوحة القيادة التنفيذية',
+        badge: 'تحديث حي — الربع الرابع ٢٠٢٦'
+      },
+      company: {
+        eyebrow: 'المحور 02 — الموارد والهيكلة المؤسسية',
+        title: 'إدارة الشركة والموارد',
+        badge: '4 أقسام إدارية نشطة'
+      },
+      tenders: {
+        eyebrow: 'المحور 03 — دورة العطاءات والتسعير',
+        title: 'إدارة المناقصات والترسية',
+        badge: '11 مناقصة قيد المتابعة'
+      },
+      projects: {
+        eyebrow: 'المحور 04 — المواقع والتنفيذ الهندسي',
+        title: 'محفظة المشاريع والمستخلصات',
+        badge: '6 مواقع عمل نشطة'
+      }
+    };
+
+    function switchPillar(key, btn) {
+      document.querySelectorAll('.pillar-tab').forEach(function(tab) {
+        tab.className = 'pillar-tab text-right h-full rounded-lg p-gutter-lg bg-ivory-card text-ink-dark border border-sand-border hover:border-pine flex flex-col justify-between gap-gutter-md cursor-pointer';
+        var h2 = tab.querySelector('h2');
+        var p = tab.querySelector('p');
+        if (h2) h2.className = 'font-headline text-headline-md text-ink-dark';
+        if (p) p.className = 'font-body text-body-md text-ink-mid';
+      });
+
+      btn.className = 'pillar-tab text-right h-full rounded-lg p-gutter-lg bg-pine text-ivory-card border border-pine flex flex-col justify-between gap-gutter-md cursor-pointer';
+      var activeH2 = btn.querySelector('h2');
+      var activeP = btn.querySelector('p');
+      if (activeH2) activeH2.className = 'font-headline text-headline-md text-ivory-card';
+      if (activeP) activeP.className = 'font-body text-body-md text-sand-soft';
+
+      document.querySelectorAll('.stage-panel').forEach(function(panel) {
+        panel.classList.add('hidden');
+      });
+      document.getElementById('panel-' + key).classList.remove('hidden');
+
+      var meta = pillarMeta[key];
+      document.getElementById('stage-eyebrow').textContent = meta.eyebrow;
+      document.getElementById('stage-title').textContent = meta.title;
+      document.getElementById('stage-badge').textContent = meta.badge;
+    }
+
+    function openQuickModal() {
+      document.getElementById('quick-modal').classList.remove('hidden');
+    }
+    function closeQuickModal() {
+      document.getElementById('quick-modal').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>

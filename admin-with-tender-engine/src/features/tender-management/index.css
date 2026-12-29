@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F3F3F1;
+  --color-surface: #FEFEFC;
+  --color-surface-muted: #F7F7F4;
+  --color-border-hairline: #EBEBE8;
+  --color-border-strong: #D9D9D4;
+  --color-ink: #1F2328;
+  --color-ink-muted: #5C636B;
+  --color-ink-subtle: #788088;
+  --color-accent: #2F5D62;
+  --color-accent-hover: #24494D;
+  --color-status-measured: #2B6E52;
+  --color-status-assumed: #A86512;
+  --color-status-unpriced: #B43E3E;
+  --color-status-idle: #D6D6D1;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    direction: rtl;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.shadow-soft {
+  box-shadow: 0 1px 2px rgba(31, 35, 40, 0.04), 0 4px 12px rgba(31, 35, 40, 0.03);
+}
+
+.shadow-modal {
+  box-shadow: 0 12px 32px rgba(31, 35, 40, 0.12), 0 2px 6px rgba(31, 35, 40, 0.06);
+}
+
+.boq-print-root {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    direction: rtl;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #root {
+    display: none !important;
+  }
+
+  .boq-print-root {
+    display: block !important;
+    width: 100% !important;
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    font-family: var(--font-sans);
+  }
+
+  .boq-print-table thead {
+    display: table-header-group;
+  }
+
+  .boq-print-table tr,
+  .boq-print-totals {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+

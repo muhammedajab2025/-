@@ -1,0 +1,470 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Primitives
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isNonNegNum(val) {
+      return (val is int || val is float) && val >= 0;
+    }
+
+    function isOwner(data) {
+      return isSignedIn() && data.ownerId == request.auth.uid;
+    }
+
+    function hasImmutableAudit(data, prev) {
+      return data.ownerId == prev.ownerId
+        && data.createdAt == prev.createdAt
+        && data.updatedAt == request.time;
+    }
+
+    function projectOwnedByUser(projectId) {
+      return isValidId(projectId)
+        && existsAfter(/databases/$(database)/documents/projects/$(projectId))
+        && getAfter(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints
+    // -------------------------------------------------------------------------
+    function isValidWorkspace(data) {
+      return data.keys().hasAll(['ownerId', 'companyName', 'seeded', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'companyName', 'countryCode', 'seeded', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isStr(data.companyName, 1, 120)
+        && (!('countryCode' in data) || data.countryCode in ['SA', 'AE', 'KW', 'QA', 'BH', 'OM', 'SD'])
+        && data.seeded is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTender(data) {
+      return data.keys().hasAll(['ownerId', 'code', 'title', 'client', 'stage', 'value', 'bidBond', 'deadline', 'urgent', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'code', 'title', 'client', 'stage', 'value', 'bidBond', 'deadline', 'urgent', 'notes', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isStr(data.code, 2, 32)
+        && isStr(data.title, 2, 160)
+        && isStr(data.client, 2, 120)
+        && data.stage in ['announced', 'pricing', 'submitted', 'awarded']
+        && isNonNegNum(data.value)
+        && isNonNegNum(data.bidBond)
+        && isStr(data.deadline, 4, 32)
+        && data.urgent is bool
+        && (!('notes' in data) || isStr(data.notes, 0, 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll(['ownerId', 'code', 'name', 'client', 'managerName', 'location', 'contractValue', 'spentValue', 'progress', 'scheduleDeltaDays', 'status', 'hseDays', 'workersCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'code', 'name', 'client', 'managerName', 'location', 'contractValue', 'spentValue', 'progress', 'scheduleDeltaDays', 'status', 'hseDays', 'workersCount', 'milestoneNote', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isStr(data.code, 2, 32)
+        && isStr(data.name, 2, 160)
+        && isStr(data.client, 2, 120)
+        && isStr(data.managerName, 2, 100)
+        && isStr(data.location, 2, 120)
+        && isNonNegNum(data.contractValue)
+        && isNonNegNum(data.spentValue)
+        && (data.progress is int || data.progress is float) && data.progress >= 0 && data.progress <= 100
+        && (data.scheduleDeltaDays is int || data.scheduleDeltaDays is float) && data.scheduleDeltaDays >= -365 && data.scheduleDeltaDays <= 3650
+        && data.status in ['active', 'delayed', 'completed']
+        && isNonNegNum(data.hseDays)
+        && isNonNegNum(data.workersCount)
+        && (!('milestoneNote' in data) || isStr(data.milestoneNote, 0, 300))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClaim(data) {
+      return data.keys().hasAll(['ownerId', 'projectId', 'projectName', 'claimNumber', 'amount', 'status', 'dueDate', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'projectId', 'projectName', 'claimNumber', 'amount', 'status', 'dueDate', 'notes', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidId(data.projectId)
+        && isStr(data.projectName, 2, 160)
+        && isStr(data.claimNumber, 1, 32)
+        && isNonNegNum(data.amount)
+        && data.status in ['pending', 'approved', 'collected']
+        && isStr(data.dueDate, 4, 32)
+        && (!('notes' in data) || isStr(data.notes, 0, 400))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEmployee(data) {
+      return data.keys().hasAll(['ownerId', 'code', 'name', 'role', 'department', 'projectName', 'attendance', 'salary', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'code', 'name', 'role', 'department', 'projectName', 'attendance', 'salary', 'authUserId', 'systemUsername', 'systemRole', 'systemAccessActive', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isStr(data.code, 2, 32)
+        && isStr(data.name, 2, 120)
+        && isStr(data.role, 2, 100)
+        && data.department in ['engineering', 'field', 'admin', 'safety']
+        && isStr(data.projectName, 1, 160)
+        && data.attendance in ['present', 'leave', 'site_visit']
+        && isNonNegNum(data.salary)
+        && (!('authUserId' in data) || isStr(data.authUserId, 0, 128))
+        && (!('systemUsername' in data) || isStr(data.systemUsername, 0, 40))
+        && (!('systemRole' in data) || data.systemRole in ['general_manager', 'finance_manager', 'tenders_director', 'project_manager', 'hse_officer'])
+        && (!('systemAccessActive' in data) || data.systemAccessActive is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEquipment(data) {
+      return data.keys().hasAll(['ownerId', 'code', 'name', 'category', 'status', 'projectName', 'dailyRate', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'code', 'name', 'category', 'status', 'projectName', 'dailyRate', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isStr(data.code, 2, 32)
+        && isStr(data.name, 2, 140)
+        && isStr(data.category, 2, 80)
+        && data.status in ['operational', 'maintenance', 'idle']
+        && isStr(data.projectName, 1, 160)
+        && isNonNegNum(data.dailyRate)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidContract(data) {
+      return data.keys().hasAll(['ownerId', 'code', 'title', 'party', 'type', 'value', 'status', 'endDate', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'code', 'title', 'party', 'type', 'value', 'status', 'endDate', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isStr(data.code, 2, 32)
+        && isStr(data.title, 2, 160)
+        && isStr(data.party, 2, 120)
+        && data.type in ['client', 'subcontractor', 'supplier']
+        && isNonNegNum(data.value)
+        && data.status in ['active', 'renewal', 'closed']
+        && isStr(data.endDate, 4, 32)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTransaction(data) {
+      return data.keys().hasAll(['ownerId', 'title', 'kind', 'category', 'amount', 'date', 'projectName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'kind', 'category', 'amount', 'date', 'projectName', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isStr(data.title, 2, 160)
+        && data.kind in ['inflow', 'outflow']
+        && isStr(data.category, 2, 80)
+        && isNonNegNum(data.amount)
+        && isStr(data.date, 4, 32)
+        && isStr(data.projectName, 1, 160)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHseLog(data) {
+      return data.keys().hasAll(['ownerId', 'projectId', 'projectName', 'inspector', 'status', 'summary', 'date', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'projectId', 'projectName', 'inspector', 'status', 'summary', 'date', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidId(data.projectId)
+        && isStr(data.projectName, 2, 160)
+        && isStr(data.inspector, 2, 100)
+        && data.status in ['pass', 'observation', 'hazard']
+        && isStr(data.summary, 2, 400)
+        && isStr(data.date, 4, 32)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCompanyIdentity(data) {
+      return data.keys().hasAll(['ownerId', 'companyName', 'companyNameEn', 'commercialReg', 'taxNumber', 'phone', 'email', 'address', 'watermarkText', 'watermarkEnabled', 'stampShape', 'letterheadAccent', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'companyName', 'companyNameEn', 'commercialReg', 'taxNumber', 'phone', 'email', 'website', 'address', 'watermarkText', 'watermarkEnabled', 'stampShape', 'letterheadAccent', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isStr(data.companyName, 2, 120)
+        && isStr(data.companyNameEn, 2, 120)
+        && isStr(data.commercialReg, 2, 64)
+        && isStr(data.taxNumber, 2, 64)
+        && isStr(data.phone, 4, 40)
+        && isStr(data.email, 4, 120)
+        && (!('website' in data) || isStr(data.website, 0, 120))
+        && isStr(data.address, 2, 200)
+        && isStr(data.watermarkText, 0, 80)
+        && data.watermarkEnabled is bool
+        && data.stampShape in ['circle', 'rectangle']
+        && data.letterheadAccent in ['pine', 'terracotta', 'ink']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuthorizedUser(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'jobTitle', 'role', 'approvalLimit', 'canStampOfficial', 'signatureStyle', 'signatureData', 'active', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'username', 'name', 'jobTitle', 'role', 'approvalLimit', 'canStampOfficial', 'signatureStyle', 'signatureData', 'active', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && (!('username' in data) || (data.username is string && data.username.size() <= 40 && data.username.matches('^[a-zA-Z0-9_.\\-]*$')))
+        && isStr(data.name, 2, 120)
+        && isStr(data.jobTitle, 2, 100)
+        && data.role in ['general_manager', 'finance_manager', 'tenders_director', 'project_manager', 'hse_officer', 'subcontractor']
+        && isNonNegNum(data.approvalLimit)
+        && data.canStampOfficial is bool
+        && data.signatureStyle in ['drawn', 'typed']
+        && isStr(data.signatureData, 0, 4000)
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Match Rules
+    // -------------------------------------------------------------------------
+    match /workspaces/{workspaceId} {
+      allow get: if isSignedIn() && isValidId(workspaceId) && workspaceId == request.auth.uid;
+      allow list: if false;
+      allow create: if isSignedIn()
+        && isValidId(workspaceId)
+        && workspaceId == request.auth.uid
+        && isValidWorkspace(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(workspaceId)
+        && workspaceId == request.auth.uid
+        && isValidWorkspace(incoming())
+        && hasImmutableAudit(incoming(), existing())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['companyName', 'countryCode', 'seeded', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /tenders/{tenderId} {
+      allow get: if isValidId(tenderId) && isOwner(existing());
+      allow list: if isOwner(existing());
+      allow create: if isSignedIn()
+        && isValidId(tenderId)
+        && isValidTender(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(tenderId)
+        && isOwner(existing())
+        && isValidTender(incoming())
+        && hasImmutableAudit(incoming(), existing())
+        && existing().stage != 'awarded'
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['stage', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'client', 'stage', 'value', 'bidBond', 'deadline', 'urgent', 'notes', 'updatedAt'])
+        );
+      allow delete: if isValidId(tenderId) && isOwner(existing());
+    }
+
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && isOwner(existing());
+      allow list: if isOwner(existing());
+      allow create: if isSignedIn()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(projectId)
+        && isOwner(existing())
+        && isValidProject(incoming())
+        && hasImmutableAudit(incoming(), existing())
+        && existing().status != 'completed'
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['progress', 'status', 'scheduleDeltaDays', 'milestoneNote', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'client', 'managerName', 'location', 'contractValue', 'spentValue', 'progress', 'scheduleDeltaDays', 'status', 'hseDays', 'workersCount', 'milestoneNote', 'updatedAt'])
+        );
+      allow delete: if isValidId(projectId) && isOwner(existing());
+    }
+
+    match /claims/{claimId} {
+      allow get: if isValidId(claimId) && isOwner(existing());
+      allow list: if isOwner(existing());
+      allow create: if isSignedIn()
+        && isValidId(claimId)
+        && isValidClaim(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && projectOwnedByUser(incoming().projectId);
+      allow update: if isSignedIn()
+        && isValidId(claimId)
+        && isOwner(existing())
+        && isValidClaim(incoming())
+        && hasImmutableAudit(incoming(), existing())
+        && incoming().projectId == existing().projectId
+        && existing().status != 'collected'
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['claimNumber', 'amount', 'status', 'dueDate', 'notes', 'updatedAt'])
+        );
+      allow delete: if isValidId(claimId) && isOwner(existing());
+    }
+
+    match /employees/{employeeId} {
+      allow get: if isValidId(employeeId) && isOwner(existing());
+      allow list: if isOwner(existing());
+      allow create: if isSignedIn()
+        && isValidId(employeeId)
+        && isValidEmployee(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(employeeId)
+        && isOwner(existing())
+        && isValidEmployee(incoming())
+        && hasImmutableAudit(incoming(), existing())
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['attendance', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['authUserId', 'systemUsername', 'systemRole', 'systemAccessActive', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role', 'department', 'projectName', 'attendance', 'salary', 'authUserId', 'systemUsername', 'systemRole', 'systemAccessActive', 'updatedAt'])
+        );
+      allow delete: if isValidId(employeeId) && isOwner(existing());
+    }
+
+    match /equipment/{equipmentId} {
+      allow get: if isValidId(equipmentId) && isOwner(existing());
+      allow list: if isOwner(existing());
+      allow create: if isSignedIn()
+        && isValidId(equipmentId)
+        && isValidEquipment(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(equipmentId)
+        && isOwner(existing())
+        && isValidEquipment(incoming())
+        && hasImmutableAudit(incoming(), existing())
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'projectName', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'category', 'status', 'projectName', 'dailyRate', 'updatedAt'])
+        );
+      allow delete: if isValidId(equipmentId) && isOwner(existing());
+    }
+
+    match /contracts/{contractId} {
+      allow get: if isValidId(contractId) && isOwner(existing());
+      allow list: if isOwner(existing());
+      allow create: if isSignedIn()
+        && isValidId(contractId)
+        && isValidContract(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(contractId)
+        && isOwner(existing())
+        && isValidContract(incoming())
+        && hasImmutableAudit(incoming(), existing())
+        && existing().status != 'closed'
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'party', 'type', 'value', 'status', 'endDate', 'updatedAt'])
+        );
+      allow delete: if isValidId(contractId) && isOwner(existing());
+    }
+
+    match /transactions/{transactionId} {
+      allow get: if isValidId(transactionId) && isOwner(existing());
+      allow list: if isOwner(existing());
+      allow create: if isSignedIn()
+        && isValidId(transactionId)
+        && isValidTransaction(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(transactionId)
+        && isOwner(existing())
+        && isValidTransaction(incoming())
+        && hasImmutableAudit(incoming(), existing())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'kind', 'category', 'amount', 'date', 'projectName', 'updatedAt']);
+      allow delete: if isValidId(transactionId) && isOwner(existing());
+    }
+
+    match /hseLogs/{logId} {
+      allow get: if isValidId(logId) && isOwner(existing());
+      allow list: if isOwner(existing());
+      allow create: if isSignedIn()
+        && isValidId(logId)
+        && isValidHseLog(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && projectOwnedByUser(incoming().projectId);
+      allow update: if isSignedIn()
+        && isValidId(logId)
+        && isOwner(existing())
+        && isValidHseLog(incoming())
+        && hasImmutableAudit(incoming(), existing())
+        && incoming().projectId == existing().projectId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'summary', 'updatedAt']);
+      allow delete: if isValidId(logId) && isOwner(existing());
+    }
+
+    match /companyIdentity/{identityId} {
+      allow get: if isSignedIn() && isValidId(identityId) && identityId == request.auth.uid;
+      allow list: if false;
+      allow create: if isSignedIn()
+        && isValidId(identityId)
+        && identityId == request.auth.uid
+        && isValidCompanyIdentity(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(identityId)
+        && identityId == request.auth.uid
+        && isValidCompanyIdentity(incoming())
+        && hasImmutableAudit(incoming(), existing())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'companyName', 'companyNameEn', 'commercialReg', 'taxNumber',
+          'phone', 'email', 'website', 'address', 'watermarkText',
+          'watermarkEnabled', 'stampShape', 'letterheadAccent', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /authorizedUsers/{memberId} {
+      allow get: if isValidId(memberId) && isOwner(existing());
+      allow list: if isOwner(existing());
+      allow create: if isSignedIn()
+        && isValidId(memberId)
+        && isValidAuthorizedUser(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(memberId)
+        && isOwner(existing())
+        && isValidAuthorizedUser(incoming())
+        && hasImmutableAudit(incoming(), existing())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'username', 'name', 'jobTitle', 'role', 'approvalLimit',
+          'canStampOfficial', 'signatureStyle', 'signatureData', 'active', 'updatedAt'
+        ]);
+      allow delete: if isValidId(memberId) && isOwner(existing());
+    }
+  }
+}
